@@ -1,0 +1,58 @@
+speed Q1 seq     threads= 1 chunk=    0 median=1755.987 ms
+speed Q2 seq     threads= 1 chunk=    0 median=2178.253 ms
+speed Q6 seq     threads= 1 chunk=    0 median=4435.028 ms
+speed Q11 seq     threads= 1 chunk=    0 median=473.165 ms
+speed Q1 static  threads= 1 chunk=    0 median=1737.968 ms
+speed Q2 static  threads= 1 chunk=    0 median=2157.570 ms
+speed Q6 static  threads= 1 chunk=    0 median=4131.192 ms
+speed Q11 static  threads= 1 chunk=    0 median=473.036 ms
+speed Q1 dynamic threads= 1 chunk=  256 median=1720.462 ms
+speed Q2 dynamic threads= 1 chunk=  256 median=2153.885 ms
+speed Q6 dynamic threads= 1 chunk=  256 median=4163.730 ms
+speed Q11 dynamic threads= 1 chunk=  256 median=477.059 ms
+speed Q1 static  threads= 2 chunk=    0 median=910.339 ms
+speed Q2 static  threads= 2 chunk=    0 median=1235.393 ms
+speed Q6 static  threads= 2 chunk=    0 median=2261.573 ms
+speed Q11 static  threads= 2 chunk=    0 median=255.865 ms
+speed Q1 dynamic threads= 2 chunk=  256 median=866.307 ms
+speed Q2 dynamic threads= 2 chunk=  256 median=1074.131 ms
+speed Q6 dynamic threads= 2 chunk=  256 median=2064.477 ms
+speed Q11 dynamic threads= 2 chunk=  256 median=236.805 ms
+speed Q1 static  threads= 4 chunk=    0 median=562.808 ms
+speed Q2 static  threads= 4 chunk=    0 median=780.769 ms
+speed Q6 static  threads= 4 chunk=    0 median=1339.635 ms
+speed Q11 static  threads= 4 chunk=    0 median=153.237 ms
+speed Q1 dynamic threads= 4 chunk=  256 median=525.353 ms
+speed Q2 dynamic threads= 4 chunk=  256 median=646.709 ms
+speed Q6 dynamic threads= 4 chunk=  256 median=1252.956 ms
+speed Q11 dynamic threads= 4 chunk=  256 median=142.169 ms
+speed Q1 static  threads= 8 chunk=    0 median=389.942 ms
+speed Q2 static  threads= 8 chunk=    0 median=562.776 ms
+speed Q6 static  threads= 8 chunk=    0 median=858.128 ms
+speed Q11 static  threads= 8 chunk=    0 median=113.621 ms
+speed Q1 dynamic threads= 8 chunk=  256 median=325.305 ms
+speed Q2 dynamic threads= 8 chunk=  256 median=396.833 ms
+speed Q6 dynamic threads= 8 chunk=  256 median=784.492 ms
+speed Q11 dynamic threads= 8 chunk=  256 median=88.251 ms
+speed Q1 static  threads=16 chunk=    0 median=398.780 ms
+speed Q2 static  threads=16 chunk=    0 median=498.414 ms
+speed Q6 static  threads=16 chunk=    0 median=937.024 ms
+speed Q11 static  threads=16 chunk=    0 median=97.271 ms
+speed Q1 dynamic threads=16 chunk=  256 median=345.411 ms
+speed Q2 dynamic threads=16 chunk=  256 median=413.570 ms
+speed Q6 dynamic threads=16 chunk=  256 median=810.706 ms
+speed Q11 dynamic threads=16 chunk=  256 median=74.602 ms
+speed Q1 static  threads=32 chunk=    0 median=406.405 ms
+speed Q2 static  threads=32 chunk=    0 median=519.518 ms
+speed Q6 static  threads=32 chunk=    0 median=909.888 ms
+speed Q11 static  threads=32 chunk=    0 median=78.136 ms
+speed Q1 dynamic threads=32 chunk=  256 median=334.268 ms
+speed Q2 dynamic threads=32 chunk=  256 median=414.008 ms
+speed Q6 dynamic threads=32 chunk=  256 median=799.032 ms
+speed Q11 dynamic threads=32 chunk=  256 median=70.705 ms
+threshold Q1 dynamic threads=16 chunk=    1 median=328.509 ms
+threshold Q1 dynamic threads=16 chunk=   16 median=326.012 ms
+threshold Q1 dynamic threads=16 chunk=  256 median=328.225 ms
+threshold Q1 dynamic threads=16 chunk= 4096 median=353.342 ms
+threshold Q1 dynamic threads=16 chunk=65536 median=413.723 ms
+wrote student-java/stage1-report-data

@@ -1,0 +1,9 @@
+logical_cpus=16
+threads=[1, 2, 4, 8, 16, 32]
+queries=[1, 2, 6, 11]
+chunks=[1, 16, 256, 4096, 65536]
+warmups=2
+runs=5
+default_chunk=256
+java=21.0.13.1
+os=Linux
