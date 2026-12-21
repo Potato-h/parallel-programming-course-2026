@@ -13,13 +13,40 @@ final class StudentWorker {
                     var purchase = Purchase.parse(row);
                     if (purchase.isPresent() && purchase.get().status == Status.PAID) {
                         var paid = purchase.get();
-                        broker.append(partition(paid.category, partitions), paid.orderId,
-                                paid.category, paid.amount);
+                        broker.append(
+                            partition(paid.category, partitions), 
+                            paid.orderId,
+                            paid.category, 
+                            paid.amount
+                        );
                     }
                 }
                 broker.ack(chunk.tag());
             }
-            case 2 -> {}
+            case 2 -> {
+                var combine = new HashMap<String, Long>();
+
+                for (var row : chunk.rows()) {
+                    var purchase = Purchase.parse(row);
+                    if (purchase.isPresent() && purchase.get().status == Status.PAID) {
+                        var paid = purchase.get();
+                        var old = combine.computeIfAbsent(paid.category, key -> 0L);
+                        combine.put(paid.category, old + paid.amount());
+                    }
+                }
+
+                for (var entry : combine.entrySet()) {
+                    var category = entry.getKey();
+                    broker.append(
+                        partition(category, partitions), 
+                        "%s:%s".formatted(chunk.id(), category), 
+                        category, 
+                        entry.getValue()
+                    );
+                }
+
+                broker.ack(chunk.tag());
+            }
             case 3 -> {}
             case 4 -> {}
         }
@@ -27,7 +54,7 @@ final class StudentWorker {
 
     static void reduce(int partition, int level, Broker broker) throws Exception {
         switch (level) {
-            case 1 -> {
+            case 1, 2 -> {
                 var result = new HashMap<String, Long>();
                 var offset = broker.offset(partition);
 
@@ -58,7 +85,6 @@ final class StudentWorker {
                     }
                 }
             }
-            case 2 -> {}
             case 3 -> {}
             case 4 -> {}
         }
