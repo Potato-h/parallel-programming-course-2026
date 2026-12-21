@@ -1,4 +1,5 @@
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Optional;
 
 final class StudentWorker {
@@ -47,7 +48,7 @@ final class StudentWorker {
 
                 broker.ack(chunk.tag());
             }
-            case 3 -> {
+            case 3, 4 -> {
                 var combine = new HashMap<String, Long>();
 
                 events: for (var row : chunk.rows()) {
@@ -79,7 +80,6 @@ final class StudentWorker {
 
                 broker.ack(chunk.tag());
             }
-            case 4 -> {}
         }
     }
 
@@ -116,7 +116,41 @@ final class StudentWorker {
                     }
                 }
             }
-            case 4 -> {}
+            case 4 -> {
+                var keys = new HashSet<String>();
+                var result = new HashMap<String, Long>();
+                var offset = broker.offset(partition);
+
+                handle: while (true) {
+                    var batch = broker.read(partition, offset, 64);
+                    switch (batch.state()) {
+                        case RECORDS -> {
+                            for (var r : batch.records()) {
+                                if (!keys.contains(r.key())) {
+                                    var old = result.computeIfAbsent(r.category(), key -> 0L);
+                                    result.put(r.category(), old + r.value());
+                                    keys.add(r.key());
+                                }
+                                offset = r.offset() + 1;
+                            }
+
+                            broker.commit(partition, offset);
+                        }
+                        case WAIT -> {
+                            Thread.sleep(10);
+                        }
+                        case EOF -> {
+                            break handle;
+                        }
+                    }
+                }
+
+                for (var entry : result.entrySet()) {
+                    if (entry.getValue() != 0) {
+                        broker.result(partition, entry.getKey(), entry.getValue());
+                    }
+                }
+            }
         }
     }
 
