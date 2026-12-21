@@ -47,14 +47,45 @@ final class StudentWorker {
 
                 broker.ack(chunk.tag());
             }
-            case 3 -> {}
+            case 3 -> {
+                var combine = new HashMap<String, Long>();
+
+                events: for (var row : chunk.rows()) {
+                    var purchase = Purchase.parse(row);
+                    if (purchase.isEmpty()) {
+                        broker.dlq(row);
+                        continue events;
+                    }
+
+                    var event = purchase.get();
+                    switch (event.status()) {
+                        case PAID -> {
+                            var old = combine.computeIfAbsent(event.category, key -> 0L);
+                            combine.put(event.category, old + event.amount());    
+                        }
+                        case PENDING, CANCELLED -> { continue events; }
+                    }
+                }
+
+                for (var entry : combine.entrySet()) {
+                    var category = entry.getKey();
+                    broker.append(
+                        partition(category, partitions), 
+                        "%s:%s".formatted(chunk.id(), category), 
+                        category, 
+                        entry.getValue()
+                    );
+                }
+
+                broker.ack(chunk.tag());
+            }
             case 4 -> {}
         }
     }
 
     static void reduce(int partition, int level, Broker broker) throws Exception {
         switch (level) {
-            case 1, 2 -> {
+            case 1, 2, 3 -> {
                 var result = new HashMap<String, Long>();
                 var offset = broker.offset(partition);
 
@@ -85,7 +116,6 @@ final class StudentWorker {
                     }
                 }
             }
-            case 3 -> {}
             case 4 -> {}
         }
     }
