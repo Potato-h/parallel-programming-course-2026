@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" role="img">
+<rect width="800" height="480" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="400" y="35" text-anchor="middle" font-size="21" fill="#334155">Масштабируемость</text>
+<text x="75" y="65" text-anchor="start" font-size="13" fill="#334155">Время полного запуска стенда, с</text>
+<line x1="80" y1="390" x2="745" y2="390" stroke="#e2e8f0"/>
+<text x="70" y="395" text-anchor="end" font-size="12" fill="#334155">0</text>
+<line x1="80" y1="330" x2="745" y2="330" stroke="#e2e8f0"/>
+<text x="70" y="335" text-anchor="end" font-size="12" fill="#334155">0.3</text>
+<line x1="80" y1="270" x2="745" y2="270" stroke="#e2e8f0"/>
+<text x="70" y="275" text-anchor="end" font-size="12" fill="#334155">0.6</text>
+<line x1="80" y1="210" x2="745" y2="210" stroke="#e2e8f0"/>
+<text x="70" y="215" text-anchor="end" font-size="12" fill="#334155">0.9</text>
+<line x1="80" y1="150" x2="745" y2="150" stroke="#e2e8f0"/>
+<text x="70" y="155" text-anchor="end" font-size="12" fill="#334155">1.2</text>
+<line x1="80" y1="90" x2="745" y2="90" stroke="#e2e8f0"/>
+<text x="70" y="95" text-anchor="end" font-size="12" fill="#334155">1.5</text>
+<line x1="80" y1="90" x2="80" y2="390" stroke="#64748b"/>
+<line x1="80" y1="390" x2="745" y2="390" stroke="#64748b"/>
+<text x="115.0" y="413" text-anchor="middle" font-size="14" fill="#334155">1</text>
+<text x="263.75" y="413" text-anchor="middle" font-size="14" fill="#334155">2</text>
+<text x="412.5" y="413" text-anchor="middle" font-size="14" fill="#334155">4</text>
+<text x="561.25" y="413" text-anchor="middle" font-size="14" fill="#334155">8</text>
+<text x="710.0" y="413" text-anchor="middle" font-size="14" fill="#334155">16</text>
+<text x="410" y="450" text-anchor="middle" font-size="14" fill="#334155">Число Map-воркеров и партиций</text>
+<polyline points="115.0,207.9 263.8,234.0 412.5,220.2 561.2,204.4 710.0,183.7" fill="none" stroke="#2563eb" stroke-width="3"/>
+<circle cx="115.0" cy="207.9" r="5" fill="#2563eb"/>
+<circle cx="263.8" cy="234.0" r="5" fill="#2563eb"/>
+<circle cx="412.5" cy="220.2" r="5" fill="#2563eb"/>
+<circle cx="561.2" cy="204.4" r="5" fill="#2563eb"/>
+<circle cx="710.0" cy="183.7" r="5" fill="#2563eb"/>
+<text x="580" y="65" text-anchor="start" font-size="14" fill="#2563eb">Level 1</text>
+<polyline points="115.0,321.4 263.8,321.6 412.5,323.2 561.2,318.3 710.0,307.5" fill="none" stroke="#e07a20" stroke-width="3"/>
+<circle cx="115.0" cy="321.4" r="5" fill="#e07a20"/>
+<circle cx="263.8" cy="321.6" r="5" fill="#e07a20"/>
+<circle cx="412.5" cy="323.2" r="5" fill="#e07a20"/>
+<circle cx="561.2" cy="318.3" r="5" fill="#e07a20"/>
+<circle cx="710.0" cy="307.5" r="5" fill="#e07a20"/>
+<text x="675" y="65" text-anchor="start" font-size="14" fill="#e07a20">Level 2</text>
+</g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" role="img">
+<rect width="800" height="480" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="400" y="35" text-anchor="middle" font-size="21" fill="#334155">Записи shuffle (P=4)</text>
+<text x="75" y="65" text-anchor="start" font-size="13" fill="#334155">Количество записей</text>
+<line x1="80" y1="390" x2="745" y2="390" stroke="#e2e8f0"/>
+<text x="70" y="395" text-anchor="end" font-size="12" fill="#334155">0</text>
+<line x1="80" y1="330" x2="745" y2="330" stroke="#e2e8f0"/>
+<text x="70" y="335" text-anchor="end" font-size="12" fill="#334155">8000</text>
+<line x1="80" y1="270" x2="745" y2="270" stroke="#e2e8f0"/>
+<text x="70" y="275" text-anchor="end" font-size="12" fill="#334155">16000</text>
+<line x1="80" y1="210" x2="745" y2="210" stroke="#e2e8f0"/>
+<text x="70" y="215" text-anchor="end" font-size="12" fill="#334155">24000</text>
+<line x1="80" y1="150" x2="745" y2="150" stroke="#e2e8f0"/>
+<text x="70" y="155" text-anchor="end" font-size="12" fill="#334155">32000</text>
+<line x1="80" y1="90" x2="745" y2="90" stroke="#e2e8f0"/>
+<text x="70" y="95" text-anchor="end" font-size="12" fill="#334155">40000</text>
+<line x1="80" y1="90" x2="80" y2="390" stroke="#64748b"/>
+<line x1="80" y1="390" x2="745" y2="390" stroke="#64748b"/>
+<rect x="160" y="139.3" width="100" height="250.7" fill="#2563eb"/>
+<text x="210" y="129.335" text-anchor="middle" font-size="15" fill="#334155">33,422</text>
+<text x="210" y="415" text-anchor="middle" font-size="14" fill="#334155">Level 1</text>
+<rect x="360" y="381.0" width="100" height="9.0" fill="#e07a20"/>
+<text x="410" y="371.0" text-anchor="middle" font-size="15" fill="#334155">1,200</text>
+<text x="410" y="415" text-anchor="middle" font-size="14" fill="#334155">Level 2</text>
+<rect x="560" y="380.8" width="100" height="9.2" fill="#0d9488"/>
+<text x="610" y="370.7525" text-anchor="middle" font-size="15" fill="#334155">1,233</text>
+<text x="610" y="415" text-anchor="middle" font-size="14" fill="#334155">Level 4</text>
+</g>
+</svg>
